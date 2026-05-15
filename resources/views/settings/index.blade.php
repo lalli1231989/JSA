@@ -2,8 +2,8 @@
     <x-slot name="header">
         <div class="flex items-center justify-between">
             <div>
-                <h2 class="text-xl font-semibold text-slate-800">{{ __('Paramètres système') }}</h2>
-                <p class="mt-1 text-sm text-slate-500">{{ __('Gérer les données de base et les options d\'application') }}</p>
+                <h2 class="text-xl font-semibold text-slate-800">{{ __('إعدادات النظام') }}</h2>
+                <p class="mt-1 text-sm text-slate-500">{{ __('إدارة البيانات الأساسية وخيارات التطبيق') }}</p>
             </div>
         </div>
     </x-slot>
@@ -11,64 +11,64 @@
     @php
         $managementLinks = [
             [
-                'title' => __('Attestations'),
-                'description' => __('Gérer le stock d\'attestations, les numéroter et suivre la quantité restante pour chaque type d\'assurance'),
+                'title' => __('attestation auto'),
+                'description' => __('إدارة مخزون الشهادات وترقيمها ومتابعة الكمية المتبقية لكل نوع تأمين'),
                 'route' => route('certificate-inventory.index'),
-                'icon' => '📜',
+                'icon' => '🧾',
                 'color' => 'emerald',
             ],
             [
-                'title' => __('Configuration initiale'),
-                'description' => __('Saisir les comptes, soldes d\'ouverture et anciennes dettes avant le démarrage'),
+                'title' => __('التهيئة الافتتاحية'),
+                'description' => __('إدخال الحسابات والأرصدة الافتتاحية والديون القديمة قبل الانطلاق'),
                 'route' => route('setup.initial-data.index'),
                 'icon' => '🧩',
                 'color' => 'cyan',
             ],
             [
-                'title' => __('Assureurs'),
-                'description' => __('Ajouter et modifier des compagnies d\'assurance partenaires'),
+                'title' => __('شركات التأمين'),
+                'description' => __('إضافة وتعديل شركات التأمين الشريكة'),
                 'route' => route('insurance-companies.index'),
                 'icon' => '🏢',
                 'color' => 'blue',
             ],
             [
-                'title' => __('Types d\'assurance'),
-                'description' => __('Gestion des types et des taux de profit'),
+                'title' => __('أنواع التأمين'),
+                'description' => __('إدارة الأنواع ونسب الأرباح'),
                 'route' => route('insurance-types.index'),
                 'icon' => '📋',
                 'color' => 'green',
             ],
             [
-                'title' => __('Dépenses'),
-                'description' => __('Salaires, loyer, services et dépenses de l\'agence'),
+                'title' => __('المصاريف'),
+                'description' => __('رواتب، كراء، خدمات ومصاريف الوكالة'),
                 'route' => route('expenses.index'),
                 'icon' => '💸',
                 'color' => 'rose',
             ],
             [
-                'title' => __('Assurés'),
-                'description' => __('Liste des assurés et leurs données'),
+                'title' => __('العملاء'),
+                'description' => __('قائمة العملاء وبياناتهم'),
                 'route' => route('clients.index'),
                 'icon' => '👤',
                 'color' => 'cyan',
             ],
             [
-                'title' => __('Polices'),
-                'description' => __('Afficher et gérer les polices d\'assurance'),
+                'title' => __('البواليص'),
+                'description' => __('عرض وإدارة بوالص التأمين'),
                 'route' => route('policies.index'),
                 'icon' => '📄',
                 'color' => 'amber',
             ],
             [
-                'title' => __('Types de sinistres'),
-                'description' => __('Bris de glace, collision, accident corporel et autres'),
+                'title' => __('أنواع المطالبات'),
+                'description' => __('كسر زجاج، تصادم، حادث جسدي وغيرها'),
                 'route' => route('claim-types.index'),
                 'icon' => '🚨',
                 'color' => 'orange',
             ],
             [
-                'title' => __('Utilisateurs'),
-                'description' => __('Gérer les employés et les autorisations d\'accès à partir d\'un seul endroit'),
+                'title' => __('المستخدمون'),
+                'description' => __('إدارة الموظفين وصلاحيات الوصول من مكان واحد'),
                 'route' => route('employees.index'),
                 'secondary_route' => route('user-permissions.index'),
                 'icon' => '👥',
@@ -108,8 +108,8 @@
 
             <section>
                 <div class="mb-4">
-                    <h3 class="text-lg font-bold text-slate-800">{{ __('Gestion des données de base') }}</h3>
-                    <p class="text-sm text-slate-500">{{ __('Liens rapides vers les modules principaux') }}</p>
+                    <h3 class="text-lg font-bold text-slate-800">{{ __('إدارة البيانات الأساسية') }}</h3>
+                    <p class="text-sm text-slate-500">{{ __('روابط سريعة لأهم وحدات النظام') }}</p>
                 </div>
 
                 <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -125,12 +125,12 @@
                             </div>
                             <div class="mt-4 flex flex-wrap gap-2 text-xs font-bold">
                                 <a href="{{ $link['route'] }}" class="{{ $classes['text'] }} hover:underline">
-                                    {{ isset($link['secondary_route']) ? __('Gestion des utilisateurs') : __('Ouvrir') }}
+                                    {{ isset($link['secondary_route']) ? __('إدارة المستخدمين') : __('فتح الإدارة') }}
                                 </a>
                                 @isset($link['secondary_route'])
                                     <span class="text-slate-300">|</span>
                                     <a href="{{ $link['secondary_route'] }}" class="text-slate-600 hover:underline">
-                                        {{ __('Permissions') }}
+                                        {{ __('صلاحيات الموظفين') }}
                                     </a>
                                 @endisset
                             </div>
@@ -142,8 +142,8 @@
             <section class="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
                 <div class="rounded-xl border border-slate-200 bg-white shadow-sm lg:col-span-2">
                     <div class="border-b border-slate-200 px-6 py-4">
-                        <h3 class="text-lg font-bold text-slate-800">{{ __('Paramètres généraux') }}</h3>
-                        <p class="mt-1 text-sm text-slate-500">{{ __('Ces valeurs affectent les alertes et le calcul des frais de fractionnement') }}</p>
+                        <h3 class="text-lg font-bold text-slate-800">{{ __('إعدادات عامة') }}</h3>
+                        <p class="mt-1 text-sm text-slate-500">{{ __('هذه القيم تؤثر على التنبيهات وحساب رسوم التجزئة') }}</p>
                     </div>
 
                     <form method="POST" action="{{ route('settings.update') }}" enctype="multipart/form-data" class="space-y-6 p-6">
@@ -152,7 +152,7 @@
 
                         <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
                             <div class="md:col-span-2">
-                                <label for="company_name" class="block text-sm font-bold text-slate-700">{{ __('Nom de l\'agence') }}</label>
+                                <label for="company_name" class="block text-sm font-bold text-slate-700">{{ __('اسم الوكالة') }}</label>
                                 <input
                                     type="text"
                                     name="settings[company_name]"
@@ -163,7 +163,7 @@
                             </div>
 
                             <div class="md:col-span-2">
-                                <label for="company_logo" class="block text-sm font-bold text-slate-700">{{ __('Logo') }}</label>
+                                <label for="company_logo" class="block text-sm font-bold text-slate-700">{{ __('شعار الشركة') }}</label>
                                 <input
                                     type="file"
                                     name="company_logo"
@@ -171,21 +171,21 @@
                                     accept=".png,.jpg,.jpeg,.webp"
                                     class="mt-1 block w-full rounded-lg border-slate-300 text-sm shadow-sm focus:border-sky-500 focus:ring-sky-500"
                                 >
-                                <p class="mt-1 text-xs text-slate-500">{{ __('Vous pouvez télécharger le logo de l\'agence pour qu\'il apparaisse dans l\'application') }}</p>
+                                <p class="mt-1 text-xs text-slate-500">{{ __('يمكنك رفع شعار الشركة ليظهر بدل شعار Laravel في أعلى التطبيق') }}</p>
 
                                 @if(!empty($settings['company_logo_url']))
                                     <div class="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3">
-                                        <img src="{{ $settings['company_logo_url'] }}" alt="{{ __('Logo actuel') }}" class="h-16 w-auto object-contain">
+                                        <img src="{{ $settings['company_logo_url'] }}" alt="{{ __('شعار الشركة الحالي') }}" class="h-16 w-auto object-contain">
                                         <label class="mt-3 inline-flex items-center gap-2 text-sm text-slate-700">
                                             <input type="checkbox" name="remove_company_logo" value="1" class="rounded border-slate-300 text-rose-600 focus:ring-rose-500">
-                                            <span>{{ __('Supprimer le logo actuel') }}</span>
+                                            <span>{{ __('حذف الشعار الحالي') }}</span>
                                         </label>
                                     </div>
                                 @endif
                             </div>
 
                             <div>
-                                <label for="reminder_days" class="block text-sm font-bold text-slate-700">{{ __('Jours de rappel avant expiration') }}</label>
+                                <label for="reminder_days" class="block text-sm font-bold text-slate-700">{{ __('أيام التذكير قبل الانتهاء') }}</label>
                                 <input
                                     type="number"
                                     name="settings[reminder_days_before]"
@@ -195,11 +195,11 @@
                                     value="{{ old('settings.reminder_days_before', $settings['reminder_days_before']) }}"
                                     class="mt-1 block w-full rounded-lg border-slate-300 shadow-sm focus:border-sky-500 focus:ring-sky-500"
                                 >
-                                <p class="mt-1 text-xs text-slate-500">{{ __('Nombre de jours avant expiration de la police pour afficher l\'alerte') }}</p>
+                                <p class="mt-1 text-xs text-slate-500">{{ __('عدد الأيام قبل انتهاء البوليصة لإظهار التذكير') }}</p>
                             </div>
 
                             <div>
-                                <label for="fee_4x" class="block text-sm font-bold text-slate-700">{{ __('Frais 4x') }}</label>
+                                <label for="fee_4x" class="block text-sm font-bold text-slate-700">{{ __('رسوم التجزئة - 4 دفعات') }}</label>
                                 <input
                                     type="number"
                                     name="settings[installment_fee_4x]"
@@ -212,7 +212,7 @@
                             </div>
 
                             <div>
-                                <label for="fee_3x" class="block text-sm font-bold text-slate-700">{{ __('Frais 3x') }}</label>
+                                <label for="fee_3x" class="block text-sm font-bold text-slate-700">{{ __('رسوم التجزئة - 3 دفعات') }}</label>
                                 <input
                                     type="number"
                                     name="settings[installment_fee_3x]"
@@ -225,7 +225,7 @@
                             </div>
 
                             <div>
-                                <label for="fee_2x" class="block text-sm font-bold text-slate-700">{{ __('Frais 2x') }}</label>
+                                <label for="fee_2x" class="block text-sm font-bold text-slate-700">{{ __('رسوم التجزئة - دفعتين') }}</label>
                                 <input
                                     type="number"
                                     name="settings[installment_fee_2x]"
@@ -240,7 +240,7 @@
 
                         <div class="border-t border-slate-200 pt-5">
                             <button type="submit" class="inline-flex items-center rounded-lg bg-sky-600 px-6 py-2 font-bold text-white transition hover:bg-sky-700">
-                                {{ __('Enregistrer') }}
+                                {{ __('حفظ الإعدادات') }}
                             </button>
                         </div>
                     </form>
@@ -249,27 +249,27 @@
                 <aside class="space-y-6">
                     <div class="rounded-xl border border-slate-200 bg-white shadow-sm">
                         <div class="border-b border-slate-200 px-6 py-4">
-                            <h3 class="text-lg font-bold text-slate-800">{{ __('Résumé rapide') }}</h3>
+                            <h3 class="text-lg font-bold text-slate-800">{{ __('ملخص سريع') }}</h3>
                         </div>
                         <div class="space-y-4 p-6">
                             <div class="flex items-center justify-between">
-                                <span class="text-sm text-slate-500">{{ __('Jours de rappel') }}</span>
-                                <span class="font-bold text-slate-800">{{ $settings['reminder_days_before'] }} {{ __('jour') }}</span>
+                                <span class="text-sm text-slate-500">{{ __('أيام التذكير') }}</span>
+                                <span class="font-bold text-slate-800">{{ $settings['reminder_days_before'] }} {{ __('يوم') }}</span>
                             </div>
                             <div class="flex items-center justify-between">
-                                <span class="text-sm text-slate-500">{{ __('Frais 4x') }}</span>
-                                <span class="font-bold text-slate-800">{{ number_format($settings['installment_fee_4x'], 2) }} {{ __('DH') }}</span>
+                                <span class="text-sm text-slate-500">{{ __('رسوم 4 دفعات') }}</span>
+                                <span class="font-bold text-slate-800">{{ number_format($settings['installment_fee_4x'], 2) }} {{ __('د.م') }}</span>
                             </div>
                             <div class="flex items-center justify-between">
-                                <span class="text-sm text-slate-500">{{ __('Frais 3x') }}</span>
-                                <span class="font-bold text-slate-800">{{ number_format($settings['installment_fee_3x'], 2) }} {{ __('DH') }}</span>
+                                <span class="text-sm text-slate-500">{{ __('رسوم 3 دفعات') }}</span>
+                                <span class="font-bold text-slate-800">{{ number_format($settings['installment_fee_3x'], 2) }} {{ __('د.م') }}</span>
                             </div>
                             <div class="flex items-center justify-between">
-                                <span class="text-sm text-slate-500">{{ __('Frais 2x') }}</span>
-                                <span class="font-bold text-slate-800">{{ number_format($settings['installment_fee_2x'], 2) }} {{ __('DH') }}</span>
+                                <span class="text-sm text-slate-500">{{ __('رسوم دفعتين') }}</span>
+                                <span class="font-bold text-slate-800">{{ number_format($settings['installment_fee_2x'], 2) }} {{ __('د.م') }}</span>
                             </div>
                             <div class="border-t border-slate-200 pt-4 text-sm leading-6 text-slate-500">
-                                {{ __('Utilisez les liens ci-dessus pour gérer les tables de base et utilisez ce formulaire pour modifier uniquement les valeurs globales') }}.
+                                {{ __('استعمل الروابط أعلاه لإدارة الجداول الأساسية، واستعمل هذا النموذج لتغيير القيم العامة فقط') }}.
                             </div>
                         </div>
                     </div>

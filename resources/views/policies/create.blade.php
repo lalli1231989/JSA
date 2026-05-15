@@ -3,23 +3,23 @@
         <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-lg rounded-lg">
                 <div class="bg-blue-600 px-6 py-4">
-                    <h2 class="text-xl font-bold text-white">{{ __('Ajouter une police') }}</h2>
+                    <h2 class="text-xl font-bold text-white">➕ إضافة بوليصة جديدة</h2>
                 </div>
 
                 <form action="{{ route('policies.store') }}" method="POST" class="p-6 space-y-6" id="policyForm">
                     @csrf
 
-                    <!-- Assuré -->
+                    <!-- العميل -->
                     <div class="border-b pb-4">
-                        <h3 class="text-lg font-bold text-gray-800 mb-4">{{ __('Données de l\'assuré') }}</h3>
+                        <h3 class="text-lg font-bold text-gray-800 mb-4">👤 بيانات العميل</h3>
 
                         <div class="mb-4 relative">
-                            <label class="block text-sm font-medium text-gray-700">{{ __('Recherche rapide (Attestation / CIN / Police / véhicule)') }}</label>
+                            <label class="block text-sm font-medium text-gray-700">بحث سريع (رقم الشهادة / CIN / رقم بوليصة / رقم عربة)</label>
                             <div class="flex gap-2">
-                                <input type="text" id="clientSearch" placeholder="{{ __('Tapez pour rechercher...') }}"
+                                <input type="text" id="clientSearch" placeholder="اكتب للبحث الفوري..."
                                     class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm" autocomplete="off">
                                 <button type="button" onclick="clearClient()"
-                                    class="mt-1 bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg text-sm">{{ __('Nouvel assuré') }}</button>
+                                    class="mt-1 bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg text-sm">➕ عميل جديد</button>
                             </div>
                             <div id="searchResults" class="absolute z-50 w-full bg-white border rounded-lg shadow-xl hidden max-h-48 overflow-y-auto mt-1"></div>
                             <input type="hidden" name="client_id" id="client_id">
@@ -27,58 +27,58 @@
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-sm font-medium text-gray-700">{{ __('Nom complet') }} *</label>
+                                <label class="block text-sm font-medium text-gray-700">الاسم الكامل *</label>
                                 <input type="text" name="full_name" id="full_name" required
                                     class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-700">{{ __('Téléphone 1') }} *</label>
+                                <label class="block text-sm font-medium text-gray-700">الهاتف 1 *</label>
                                 <input type="text" name="phone" id="phone" required
                                     class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-700">{{ __('Téléphone 2') }}</label>
+                                <label class="block text-sm font-medium text-gray-700">الهاتف 2</label>
                                 <input type="text" name="phone2" id="phone2"
                                     class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm">
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-700">{{ __('CIN') }}</label>
+                                <label class="block text-sm font-medium text-gray-700">رقم البطاقة (CIN)</label>
                                 <input type="text" name="id_card_number" id="id_card_number"
                                     class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm">
                             </div>
                         </div>
                         <div class="mt-4">
-                            <label class="block text-sm font-medium text-gray-700">{{ __('Notes') }}</label>
+                            <label class="block text-sm font-medium text-gray-700">ملاحظات العميل</label>
                             <textarea name="client_notes" id="client_notes" rows="2"
                                 class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm"></textarea>
                         </div>
                     </div>
 
-                    <!-- Police -->
+                    <!-- البوليصة -->
                     <div class="border-b pb-4">
-                        <h3 class="text-lg font-bold text-gray-800 mb-4">{{ __('Données de la police') }}</h3>
+                        <h3 class="text-lg font-bold text-gray-800 mb-4">📄 بيانات البوليصة</h3>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-sm font-medium text-gray-700">{{ __('N° Police') }} *</label>
+                                <label class="block text-sm font-medium text-gray-700">رقم البوليصة *</label>
                                 <input type="text" name="policy_number" id="policy_number" required value="{{ old('policy_number') }}"
                                     class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm">
                             </div>
 
                             <div>
                                 <label class="block text-sm font-medium text-gray-700">
-                                    {{ __('N° Attestation') }} <span id="certificateRequiredMark">*</span>
+                                    رقم الشهادة <span id="certificateRequiredMark">*</span>
                                 </label>
                                 <input type="text" name="certificate_number" id="certificate_number" required value="{{ old('certificate_number') }}"
                                     class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm">
-                                <p class="mt-1 text-xs text-gray-500">{{ __('Doit correspondre à un numéro disponible dans le stock d\'attestations') }}</p>
+                                <p class="mt-1 text-xs text-gray-500">يجب أن يطابق رقمًا متاحًا في مخزون الشهادات لنفس السنة ونوع التأمين.</p>
                             </div>
 
                             <div>
-                                <label class="block text-sm font-medium text-gray-700">{{ __('Assureur') }} *</label>
+                                <label class="block text-sm font-medium text-gray-700">شركة التأمين *</label>
                                 <select name="insurance_company_id" required
                                     class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm">
-                                    <option value="">{{ __('Choisir l\'assureur') }}</option>
+                                    <option value="">اختر الشركة</option>
                                     @foreach($companies as $company)
                                         <option value="{{ $company->id }}">{{ $company->name }}</option>
                                     @endforeach
@@ -86,10 +86,10 @@
                             </div>
 
                             <div>
-                                <label class="block text-sm font-medium text-gray-700">{{ __('Type d\'assurance') }} *</label>
+                                <label class="block text-sm font-medium text-gray-700">نوع التأمين *</label>
                                 <select name="insurance_type_id" id="insurance_type_id" required
                                     class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm" onchange="onTypeChange()">
-                                    <option value="">{{ __('Choisir le type') }}</option>
+                                    <option value="">اختر النوع</option>
                                     @foreach($types as $type)
                                         <option value="{{ $type->id }}" data-name="{{ strtolower($type->name) }}" data-is-vehicle="{{ $type->is_vehicle_insurance ? '1' : '0' }}">{{ $type->localized_name }}</option>
                                     @endforeach
@@ -97,7 +97,7 @@
                             </div>
 
                             <div>
-                                <label class="block text-sm font-medium text-gray-700">{{ __('Véhicule') }} <span id="vehicleRequiredMark">*</span></label>
+                                <label class="block text-sm font-medium text-gray-700">رقم اللوحة / العربة <span id="vehicleRequiredMark">*</span></label>
                                 <div class="flex gap-2">
                                     <input type="text" name="vehicle_plate" id="vehicle_plate" required
                                         class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm">
@@ -105,46 +105,46 @@
                                         class="mt-1 bg-green-500 hover:bg-green-600 text-white px-3 py-2 rounded-lg hidden">+</button>
                                 </div>
                                 <div id="extraVehicles" class="mt-2 space-y-2"></div>
-                                <p id="flotteError" class="text-red-500 text-xs mt-1 hidden">{{ __('Flotte nécessite au moins 2 véhicules') }}</p>
+                                <p id="flotteError" class="text-red-500 text-xs mt-1 hidden">⚠️ Flotte يتطلب عربتين على الأقل</p>
                             </div>
 
                             <div>
-                                <label class="block text-sm font-medium text-gray-700">{{ __('Prime') }} (DH) *</label>
+                                <label class="block text-sm font-medium text-gray-700">السعر الأساسي (د.م) *</label>
                                 <input type="number" name="price" id="price" step="0.01" min="0" required
                                     class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm">
                             </div>
 
                             <div>
-                                <label class="block text-sm font-medium text-gray-700">{{ __('Type de paiement') }} *</label>
+                                <label class="block text-sm font-medium text-gray-700">نوع الدفع *</label>
                                 <select name="payment_type" id="payment_type" required
                                     class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm" onchange="onPaymentTypeChange()">
-                                    <option value="full">{{ __('Comptant') }}</option>
-                                    <option value="installment_2x">{{ __('2x (+17 DH)') }}</option>
-                                    <option value="installment_3x">{{ __('3x (+34 DH)') }}</option>
-                                    <option value="installment_4x">{{ __('4x (+51 DH)') }}</option>
+                                    <option value="full">💵 كامل</option>
+                                    <option value="installment_2x">💳 تقسيط 2x (+17 درهم)</option>
+                                    <option value="installment_3x">💳 تقسيط 3x (+34 درهم)</option>
+                                    <option value="installment_4x">💳 تقسيط 4x (+51 درهم)</option>
                                 </select>
                             </div>
 
                             <div>
-                                <label class="block text-sm font-medium text-gray-700">{{ __('Statut de paiement') }} *</label>
+                                <label class="block text-sm font-medium text-gray-700">حالة الدفع *</label>
                                 <select name="payment_status" id="payment_status" required
                                     class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm">
-                                    <option value="paid">{{ __('Payé') }}</option>
-                                    <option value="partial">{{ __('Partiel') }}</option>
-                                    <option value="debt">{{ __('Dette') }}</option>
+                                    <option value="paid">✅ مدفوع</option>
+                                    <option value="partial">⚠️ جزئي</option>
+                                    <option value="debt">❌ دين</option>
                                 </select>
                             </div>
 
                             <div>
-                                <label class="block text-sm font-medium text-gray-700">{{ __('Montant payé') }} (DH)</label>
+                                <label class="block text-sm font-medium text-gray-700">المبلغ المدفوع الآن (د.م)</label>
                                 <input type="number" name="amount_paid" id="amount_paid" step="0.01" min="0"
                                     class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm">
                             </div>
 
                             <div>
-                                <label class="block text-sm font-medium text-gray-700">{{ __('Caisse de réception') }}</label>
+                                <label class="block text-sm font-medium text-gray-700">حساب الاستلام</label>
                                 <select name="cash_box_id" class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm">
-                                    <option value="">{{ __('Caisse par défaut') }}</option>
+                                    <option value="">الصندوق النقدي الافتراضي</option>
                                     @foreach($cashBoxes as $box)
                                         <option value="{{ $box->id }}">{{ $box->name }} - {{ $box->type_label }}</option>
                                     @endforeach
@@ -154,13 +154,13 @@
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                             <div>
-                                <label class="block text-sm font-medium text-gray-700">{{ __('Date d\'effet') }} *</label>
+                                <label class="block text-sm font-medium text-gray-700">تاريخ البداية *</label>
                                 <input type="date" name="start_date" id="start_date" required
                                     class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm">
                             </div>
 
                             <div>
-                                <label class="block text-sm font-medium text-gray-700">{{ __('Date d\'échéance') }} *</label>
+                                <label class="block text-sm font-medium text-gray-700">تاريخ الانتهاء *</label>
                                 <input type="date" name="end_date" id="end_date" required
                                     class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm">
                             </div>
@@ -168,24 +168,24 @@
 
                         <!-- أزرار المدة -->
                         <div class="mt-3 flex flex-wrap gap-2">
-                            <span class="text-sm text-gray-500 self-center ml-2">{{ __('Durée') }}:</span>
-                            <button type="button" onclick="setDuration(1)" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded text-sm font-bold border">1 {{ __('mois') }}</button>
-                            <button type="button" onclick="setDuration(3)" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded text-sm font-bold border">3 {{ __('mois') }}</button>
-                            <button type="button" onclick="setDuration(6)" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded text-sm font-bold border">6 {{ __('mois') }}</button>
-                            <button type="button" onclick="setDuration(12)" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded text-sm font-bold border">1 {{ __('an') }}</button>
-                            <button type="button" onclick="setDuration(0)" class="bg-blue-100 hover:bg-blue-200 text-blue-700 px-3 py-1 rounded text-sm font-bold border">{{ __('Autre (manuel)') }}</button>
+                            <span class="text-sm text-gray-500 self-center ml-2">مدة التأمين:</span>
+                            <button type="button" onclick="setDuration(1)" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded text-sm font-bold border">1 شهر</button>
+                            <button type="button" onclick="setDuration(3)" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded text-sm font-bold border">3 أشهر</button>
+                            <button type="button" onclick="setDuration(6)" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded text-sm font-bold border">6 أشهر</button>
+                            <button type="button" onclick="setDuration(12)" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded text-sm font-bold border">سنة</button>
+                            <button type="button" onclick="setDuration(0)" class="bg-blue-100 hover:bg-blue-200 text-blue-700 px-3 py-1 rounded text-sm font-bold border">أخر (يدوي)</button>
                         </div>
 
                         <div class="mt-4">
-                            <label class="block text-sm font-medium text-gray-700">{{ __('Notes') }}</label>
+                            <label class="block text-sm font-medium text-gray-700">ملاحظات البوليصة</label>
                             <textarea name="notes" rows="2"
                                 class="mt-1 block w-full border-gray-300 rounded-lg shadow-sm"></textarea>
                         </div>
                     </div>
 
                     <div class="flex justify-end gap-4 pt-4">
-                        <a href="{{ route('policies.index') }}" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-6 rounded-lg">{{ __('Annuler') }}</a>
-                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-8 rounded-lg shadow-lg">{{ __('Enregistrer') }}</button>
+                        <a href="{{ route('policies.index') }}" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-6 rounded-lg">إلغاء</a>
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-8 rounded-lg shadow-lg">💾 حفظ البوليصة</button>
                     </div>
                 </form>
             </div>
@@ -212,7 +212,7 @@
                     .then(data => {
                         resultsDiv.innerHTML = '';
                         if (data.length === 0) {
-                            resultsDiv.innerHTML = '<div class="p-3 text-gray-500 text-sm text-center">{{ __('Aucun résultat') }}</div>';
+                            resultsDiv.innerHTML = '<div class="p-3 text-gray-500 text-sm text-center">لا توجد نتائج</div>';
                         } else {
                             data.forEach(client => {
                                 const div = document.createElement('div');
@@ -223,7 +223,7 @@
 
                                 const details = document.createElement('div');
                                 details.className = 'text-gray-500 text-xs';
-                                details.textContent = '{{ __('Téléphone') }}: ' + (client.phone || '-') + ' | CIN: ' + (client.id_card_number || '-');
+                                details.textContent = 'الهاتف: ' + (client.phone || '-') + ' | CIN: ' + (client.id_card_number || '-');
 
                                 div.appendChild(name);
                                 div.appendChild(details);
@@ -234,7 +234,7 @@
                         resultsDiv.classList.remove('hidden');
                     })
                     .catch(err => {
-                        resultsDiv.innerHTML = '<div class="p-3 text-red-500 text-sm text-center">{{ __('Erreur de connexion') }}</div>';
+                        resultsDiv.innerHTML = '<div class="p-3 text-red-500 text-sm text-center">خطأ في الاتصال</div>';
                         resultsDiv.classList.remove('hidden');
                     });
             }, 300);
@@ -289,7 +289,7 @@
             const input = document.createElement('input');
             input.type = 'text';
             input.name = 'vehicle_plates[]';
-            input.placeholder = '{{ __('Véhicule supplémentaire') }}';
+            input.placeholder = 'رقم العربة الإضافية';
             input.required = true;
             input.className = 'block w-full border-gray-300 rounded-lg shadow-sm';
 
@@ -315,7 +315,7 @@
         // ─── أزرار المدة ───
         function setDuration(months) {
             const startVal = document.getElementById('start_date').value;
-            if (!startVal) { alert('{{ __('Choisir la date d\'effet d\'abord') }}'); return; }
+            if (!startVal) { alert('اختر تاريخ البداية أولاً'); return; }
             if (months === 0) { document.getElementById('end_date').focus(); return; }
 
             const start = new Date(startVal);

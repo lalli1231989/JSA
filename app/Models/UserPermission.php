@@ -36,15 +36,6 @@ class UserPermission extends Model
         'policies_scope',
         'clients_scope',
         'hidden_columns',
-        'can_view_sinisters_log',
-        'can_create_sinister',
-        'can_edit_sinister',
-        'can_delete_sinister',
-        'can_view_company_payments_log',
-        'can_create_company_payment',
-        'can_edit_company_payment',
-        'can_delete_company_payment',
-        'can_view_cancellations_log',
     ];
 
     protected $casts = [
@@ -69,15 +60,6 @@ class UserPermission extends Model
         'can_create_client' => 'boolean',
         'can_edit_client' => 'boolean',
         'can_delete_client' => 'boolean',
-        'can_view_sinisters_log' => 'boolean',
-        'can_create_sinister' => 'boolean',
-        'can_edit_sinister' => 'boolean',
-        'can_delete_sinister' => 'boolean',
-        'can_view_company_payments_log' => 'boolean',
-        'can_create_company_payment' => 'boolean',
-        'can_edit_company_payment' => 'boolean',
-        'can_delete_company_payment' => 'boolean',
-        'can_view_cancellations_log' => 'boolean',
     ];
 
     public function user(): BelongsTo

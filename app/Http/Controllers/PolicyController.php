@@ -12,7 +12,6 @@ use App\Models\Expense;
 use App\Models\AccountingJournal;
 use App\Models\CashBox;
 use App\Models\Setting;
-use App\Models\CancellationLog;
 use App\Services\CertificateInventoryService;
 use App\Services\FinancialLedgerService;
 use Illuminate\Http\Request;
@@ -987,25 +986,6 @@ class PolicyController extends Controller
                 'notes' => 'إلغاء بوليصة رقم ' . $policy->policy_number . ' - مسترجع: ' . $validated['refund_amount'] . ' - سبب: ' . ($validated['reason'] ?? '-'),
                 'created_by' => Auth::id(),
             ]);
-
-            // تسجيل الإلغاء تلقائياً في سجل الإلغاءات
-            CancellationLog::create([
-                'policy_id' => $policy->id,
-                'client_id' => $policy->client_id,
-                'insurance_company_id' => $policy->insurance_company_id,
-                'insurance_type_id' => $policy->insurance_type_id,
-                'cancellation_type' => 'cancellation',
-                'policy_number' => $policy->policy_number,
-                'cancellation_date' => $validated['refund_date'],
-                'refund_amount' => $validated['refund_amount'],
-                'penalty_amount' => 0,
-                'net_refund' => $validated['refund_amount'],
-                'reason' => $validated['reason'] ?? null,
-                'cash_box_id' => $validated['cash_box_id'],
-                'status' => 'processed',
-                'notes' => 'إلغاء بوليصة - مسترجع: ' . $validated['refund_amount'] . ' درهم',
-                'created_by' => Auth::id(),
-            ]);
         });
 
         return redirect()->route('policies.show', $policy)->with('success',
@@ -1097,25 +1077,6 @@ class PolicyController extends Controller
                 'commission_amount' => -$commissionAmount,
                 'company_due' => -$companyDue,
                 'notes' => 'فسخ بوليصة رقم ' . $policy->policy_number . ' - مسترجع: ' . $validated['refund_amount'] . ' - سبب: ' . ($validated['reason'] ?? '-'),
-                'created_by' => Auth::id(),
-            ]);
-
-            // تسجيل الفسخ تلقائياً في سجل الإلغاءات
-            CancellationLog::create([
-                'policy_id' => $policy->id,
-                'client_id' => $policy->client_id,
-                'insurance_company_id' => $policy->insurance_company_id,
-                'insurance_type_id' => $policy->insurance_type_id,
-                'cancellation_type' => 'termination',
-                'policy_number' => $policy->policy_number,
-                'cancellation_date' => $validated['refund_date'],
-                'refund_amount' => $validated['refund_amount'],
-                'penalty_amount' => 0,
-                'net_refund' => $validated['refund_amount'],
-                'reason' => $validated['reason'] ?? null,
-                'cash_box_id' => $validated['cash_box_id'],
-                'status' => 'processed',
-                'notes' => 'فسخ بوليصة ضمن 15 يوم - مسترجع: ' . $validated['refund_amount'] . ' درهم',
                 'created_by' => Auth::id(),
             ]);
         });

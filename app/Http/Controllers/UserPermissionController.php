@@ -40,18 +40,7 @@ class UserPermissionController extends Controller
             'can_view_production_log', 'can_create_policy', 'can_edit_policy',
             'can_delete_policy', 'can_renew_policy', 'can_export_policy',
             'can_print_policy', 'can_create_client', 'can_edit_client',
-            'can_delete_client',
-            // الصلاحيات الجديدة
-            'can_view_sinisters_log', 'can_create_sinister', 'can_edit_sinister',
-            'can_delete_sinister', 'can_view_company_payments_log',
-            'can_create_company_payment', 'can_edit_company_payment',
-            'can_delete_company_payment', 'can_view_cancellations_log',
-            'can_create_cancellation', 'can_edit_cancellation',
-            'can_delete_cancellation', 'can_manage_employees',
-            'can_view_activity_log', 'can_view_login_sessions',
-            'can_manage_settings', 'can_manage_insurance_companies',
-            'can_manage_insurance_types', 'can_manage_claim_types',
-            'can_view_certificate_inventory',
+            'can_delete_client'
         ];
 
         foreach ($checkboxes as $cb) {
