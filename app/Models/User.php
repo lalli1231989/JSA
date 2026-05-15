@@ -77,7 +77,8 @@ class User extends Authenticatable
 
     public function isAccountant()
     {
-        return $this->role === 'accountant';
+        // تم إلغاء دور المحاسب - الاقتصار على المدير والموظف
+        return false;
     }
 
         public function permissions()

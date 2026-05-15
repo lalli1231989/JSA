@@ -216,3 +216,81 @@ Route::middleware(['auth'])->group(function () {
     });
 
 });
+
+/* ═══════════════════════════════════════════
+   سجل الحوادث (Sinistres Log)
+   ═══════════════════════════════════════════ */
+Route::get('/sinisters-log', [App\Http\Controllers\SinisterLogController::class, 'index'])
+    ->middleware(['auth', 'permission:can_view_sinisters_log'])
+    ->name('sinisters-log.index');
+Route::get('/sinisters-log/create', [App\Http\Controllers\SinisterLogController::class, 'create'])
+    ->middleware(['auth', 'permission:can_create_sinister'])
+    ->name('sinisters-log.create');
+Route::post('/sinisters-log', [App\Http\Controllers\SinisterLogController::class, 'store'])
+    ->middleware(['auth', 'permission:can_create_sinister'])
+    ->name('sinisters-log.store');
+Route::get('/sinisters-log/{sinister}', [App\Http\Controllers\SinisterLogController::class, 'show'])
+    ->middleware(['auth', 'permission:can_view_sinisters_log'])
+    ->name('sinisters-log.show');
+Route::get('/sinisters-log/{sinister}/edit', [App\Http\Controllers\SinisterLogController::class, 'edit'])
+    ->middleware(['auth', 'permission:can_edit_sinister'])
+    ->name('sinisters-log.edit');
+Route::match(['put', 'patch'], '/sinisters-log/{sinister}', [App\Http\Controllers\SinisterLogController::class, 'update'])
+    ->middleware(['auth', 'permission:can_edit_sinister'])
+    ->name('sinisters-log.update');
+Route::delete('/sinisters-log/{sinister}', [App\Http\Controllers\SinisterLogController::class, 'destroy'])
+    ->middleware(['auth', 'permission:can_delete_sinister'])
+    ->name('sinisters-log.destroy');
+Route::get('/sinisters-log/export/excel', [App\Http\Controllers\SinisterLogController::class, 'exportExcel'])
+    ->middleware(['auth', 'permission:can_view_sinisters_log'])
+    ->name('sinisters-log.export');
+Route::get('/sinisters-log/print/report', [App\Http\Controllers\SinisterLogController::class, 'printReport'])
+    ->middleware(['auth', 'permission:can_view_sinisters_log'])
+    ->name('sinisters-log.print');
+
+/* ═══════════════════════════════════════════
+   سجل مدفوعات الشركات (Company Payments Log)
+   ═══════════════════════════════════════════ */
+Route::get('/company-payments-log', [App\Http\Controllers\CompanyPaymentsLogController::class, 'index'])
+    ->middleware(['auth', 'permission:can_view_company_payments_log'])
+    ->name('company-payments-log.index');
+Route::get('/company-payments-log/create', [App\Http\Controllers\CompanyPaymentsLogController::class, 'create'])
+    ->middleware(['auth', 'permission:can_create_company_payment'])
+    ->name('company-payments-log.create');
+Route::post('/company-payments-log', [App\Http\Controllers\CompanyPaymentsLogController::class, 'store'])
+    ->middleware(['auth', 'permission:can_create_company_payment'])
+    ->name('company-payments-log.store');
+Route::get('/company-payments-log/{payment}', [App\Http\Controllers\CompanyPaymentsLogController::class, 'show'])
+    ->middleware(['auth', 'permission:can_view_company_payments_log'])
+    ->name('company-payments-log.show');
+Route::get('/company-payments-log/{payment}/edit', [App\Http\Controllers\CompanyPaymentsLogController::class, 'edit'])
+    ->middleware(['auth', 'permission:can_edit_company_payment'])
+    ->name('company-payments-log.edit');
+Route::match(['put', 'patch'], '/company-payments-log/{payment}', [App\Http\Controllers\CompanyPaymentsLogController::class, 'update'])
+    ->middleware(['auth', 'permission:can_edit_company_payment'])
+    ->name('company-payments-log.update');
+Route::delete('/company-payments-log/{payment}', [App\Http\Controllers\CompanyPaymentsLogController::class, 'destroy'])
+    ->middleware(['auth', 'permission:can_delete_company_payment'])
+    ->name('company-payments-log.destroy');
+Route::get('/company-payments-log/export/excel', [App\Http\Controllers\CompanyPaymentsLogController::class, 'exportExcel'])
+    ->middleware(['auth', 'permission:can_view_company_payments_log'])
+    ->name('company-payments-log.export');
+Route::get('/company-payments-log/print/report', [App\Http\Controllers\CompanyPaymentsLogController::class, 'printReport'])
+    ->middleware(['auth', 'permission:can_view_company_payments_log'])
+    ->name('company-payments-log.print');
+
+/* ═══════════════════════════════════════════
+   سجل الإلغاءات والفسخ (Cancellations Log)
+   ═══════════════════════════════════════════ */
+Route::get('/cancellations-log', [App\Http\Controllers\CancellationLogController::class, 'index'])
+    ->middleware(['auth', 'permission:can_view_cancellations_log'])
+    ->name('cancellations-log.index');
+Route::get('/cancellations-log/{cancellation}', [App\Http\Controllers\CancellationLogController::class, 'show'])
+    ->middleware(['auth', 'permission:can_view_cancellations_log'])
+    ->name('cancellations-log.show');
+Route::get('/cancellations-log/export/excel', [App\Http\Controllers\CancellationLogController::class, 'exportExcel'])
+    ->middleware(['auth', 'permission:can_view_cancellations_log'])
+    ->name('cancellations-log.export');
+Route::get('/cancellations-log/print/report', [App\Http\Controllers\CancellationLogController::class, 'printReport'])
+    ->middleware(['auth', 'permission:can_view_cancellations_log'])
+    ->name('cancellations-log.print');
